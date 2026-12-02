@@ -1,62 +1,100 @@
-@model List<SmartCRM.Models.Cliente>
+@model SmartCRM.ViewModels.ClientesIndexViewModel
+@using SmartCRM.Models
 
 @{
     ViewData["Title"] = "Clientes";
+    var conversao = Model.TaxaConversao is double taxa
+        ? taxa.ToString("F1", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")) + "%"
+        : "—";
 }
 
 <h1>Gerenciamento de clientes</h1>
-<a asp-action="Create"
-   class="btn btn-primary mb-3">
-    + Novo cliente
-</a>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card p-3 shadow-sm h-100">
+            <span>Total de clientes</span>
+            <h2>@Model.Total</h2>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card p-3 shadow-sm h-100">
+            <span>Em negociação</span>
+            <h2 class="text-warning">@Model.Negociacoes</h2>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card p-3 shadow-sm h-100">
+            <span>Convertidos</span>
+            <h2 class="text-success">@Model.Convertidos</h2>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card p-3 shadow-sm h-100">
+            <span>Taxa de conversão</span>
+            <h2 class="text-success">@conversao</h2>
+            <small class="text-muted">Entre oportunidades encerradas</small>
+        </div>
+    </div>
+</div>
+<a asp-action="Create" class="btn btn-primary mb-3">+ Novo cliente</a>
 
-<table class="table table-hover align-middle">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>E-mail</th>
-            <th>Telefone</th>
-            <th>Empresa</th>
-            <th>Status</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input asp-for="Busca" class="form-control" placeholder="Pesquisar clientes..." aria-label="Pesquisar clientes">
+    </div>
+    <div class="col-md-3">
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<StatusCliente>()" class="form-select" aria-label="Status comercial">
+            <option value="">Todos os status</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Pesquisar</button>
+    </div>
+    <div class="col-md-2">
+        <a asp-action="Index" class="btn btn-secondary w-100">Limpar</a>
+    </div>
+</form>
 
-    <tbody>
-        @foreach (var cliente in Model)
-        {
+<p class="text-muted">Exibindo @Model.Clientes.Count de @Model.Total clientes</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
             <tr>
-                <td>@cliente.Nome</td>
-                <td>@cliente.Email</td>
-                <td>@cliente.Telefone</td>
-                <td>@cliente.Empresa</td>
-                <td>@cliente.Status</td>
-                <td>
-    <a asp-action="Edit"
-       asp-route-id="@cliente.Id"
-       class="btn btn-warning btn-sm">
-        Editar
-    </a>
-
-    <form asp-action="Delete"
-          asp-route-id="@cliente.Id"
-          method="post"
-          class="d-inline"
-          onsubmit="return confirm('Excluir este cliente?')">
-
-        <button type="submit"
-                class="btn btn-danger btn-sm">
-            Excluir
-        </button>
-
-    </form>
-</td>
+                <th>Nome</th><th>E-mail</th><th>Telefone</th>
+                <th>Empresa</th><th>Status</th><th>Ações</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var cliente in Model.Clientes)
+            {
+                var cor = cliente.Status switch
+                {
+                    StatusCliente.Novo => "primary",
+                    StatusCliente.Negociacao => "warning",
+                    StatusCliente.Convertido => "success",
+                    StatusCliente.Perdido => "danger",
+                    _ => "secondary"
+                };
+                <tr>
+                    <td>@cliente.Nome</td>
+                    <td>@cliente.Email</td>
+                    <td>@cliente.Telefone</td>
+                    <td>@cliente.Empresa</td>
+                    <td><span class="badge bg-@cor">@cliente.Status</span></td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@cliente.Id" class="btn btn-warning btn-sm">Editar</a>
+                        <form asp-action="Delete" asp-route-id="@cliente.Id" method="post" class="d-inline" onsubmit="return confirm('Excluir este cliente?')">
+                            <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
-@if (Model.Count == 0)
+@if (Model.Clientes.Count == 0)
 {
-    <p>Nenhum cliente cadastrado.</p>
+    <div class="alert alert-info mt-3">Nenhum cliente encontrado.</div>
 }
