@@ -1,31 +1,300 @@
-html {
-  font-size: 14px;
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --navy: #0f172a;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: system-ui, -apple-system,
+        "Segoe UI", sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* HEADER */
+
+.crm-header {
+    background: var(--navy);
+    color: white;
+    border-bottom: 1px solid #334155;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.crm-navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.crm-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    text-decoration: none;
+}
+
+.crm-brand:hover {
+    color: white;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--primary);
+    border-radius: 10px;
+
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.crm-brand strong {
+    display: block;
+    font-size: 20px;
+}
+
+.crm-brand small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.crm-nav-link {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.crm-nav-link:hover {
+    color: white;
+}
+
+/* CONTEÚDO */
+
+.crm-main {
+    flex: 1;
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: var(--navy);
+}
+
+h2 {
+    font-weight: 700;
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* DASHBOARD */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.card span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* PAINÉIS */
+
+.crm-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+/* TABELA */
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: var(--muted);
+
+    padding: 14px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+    padding: 16px 12px;
+    font-size: 14px;
+    border-color: var(--border);
+}
+
+.table tbody td:first-child {
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    --bs-table-hover-bg: #f8fafc;
+}
+
+/* BOTÕES */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-warning {
+    color: #334155;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.btn-warning:hover {
+    color: var(--navy);
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.btn-danger {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.btn-danger:hover {
+    color: white;
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+/* FORMULÁRIOS */
+
+.form-control,
+.form-select {
+    min-height: 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #2563eb20;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.crm-form-panel {
+    max-width: 760px;
+    margin: 24px auto;
+}
+
+/* STATUS */
+
+.badge {
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.badge.bg-primary {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+}
+
+.badge.bg-warning {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.badge.bg-success {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+.badge.bg-danger {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+/* FOOTER */
+
+.crm-footer {
+    padding: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .crm-main {
+        padding-top: 24px;
+    }
+
+    .crm-panel {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
 }

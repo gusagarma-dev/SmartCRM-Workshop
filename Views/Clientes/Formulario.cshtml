@@ -8,8 +8,11 @@
         ? "Editar cliente"
         : "Novo cliente";
 }
-
+<section class="crm-panel crm-form-panel">
 <h1>@ViewData["Title"]</h1>
+<p class="page-description">
+    Preencha as informações comerciais do cliente.
+</p>
 
 <form asp-action="@(editando ? "Edit" : "Create")"
       asp-route-id="@(editando ? Model.Id : (int?)null)"
@@ -55,3 +58,4 @@
         Voltar
     </a>
 </form>
+</section>
