@@ -49,5 +49,48 @@ public async Task<IActionResult> Create(
 
     return RedirectToAction(nameof(Index));
 }
+[HttpGet]
+public async Task<IActionResult> Edit(int id)
+{
+    var cliente = await _context.Clientes.FindAsync(id);
+
+    if (cliente == null)
+    {
+        return NotFound();
+    }
+
+    return View("Formulario", cliente);
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Edit(
+    int id,
+    [Bind("Nome,Email,Telefone,Empresa,Status")]
+    Cliente dados)
+{
+    var cliente = await _context.Clientes.FindAsync(id);
+
+    if (cliente == null)
+    {
+        return NotFound();
+    }
+
+    if (!ModelState.IsValid)
+    {
+        dados.Id = id;
+        return View("Formulario", dados);
+    }
+
+    cliente.Nome = dados.Nome;
+    cliente.Email = dados.Email;
+    cliente.Telefone = dados.Telefone;
+    cliente.Empresa = dados.Empresa;
+    cliente.Status = dados.Status;
+
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction(nameof(Index));
+}
 
 }
