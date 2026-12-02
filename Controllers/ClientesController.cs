@@ -92,5 +92,22 @@ public async Task<IActionResult> Edit(
 
     return RedirectToAction(nameof(Index));
 }
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Delete(int id)
+{
+    var cliente = await _context.Clientes.FindAsync(id);
+
+    if (cliente == null)
+    {
+        return NotFound();
+    }
+
+    _context.Clientes.Remove(cliente);
+
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction(nameof(Index));
+}
 
 }
